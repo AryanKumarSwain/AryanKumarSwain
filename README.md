@@ -5,7 +5,7 @@
 
 - 🌱 I’m currently learning **ReactJS**
 
-- 👨‍💻 All of my projects are available at [https://swain.netlify.app/](https://swain.netlify.app/)
+- 👨‍💻 All of my projects are available at [https://github.com/AryanKumarSwain](https://github.com/AryanKumarSwain)
 
 - 💬 Ask me about **React, Frontend Technologies**
 
