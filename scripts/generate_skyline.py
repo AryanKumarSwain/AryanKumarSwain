@@ -177,21 +177,21 @@ def render_svg(days: list[dict], stats: dict, username: str) -> str:
         f'<polyline points="{fmt_pt(*p_left)} {fmt_pt(*p_bot)} {fmt_pt(*p_right)}" fill="none" stroke="#E11D48" stroke-opacity="0.45" stroke-width="1.2"/>',
     ]
 
-    # Month markers along back-right edge (dow = -2.2)
+    # Month markers along front-left edge (clear of all towers!)
     month_labels: list[str] = []
     seen_months: set[tuple[int, int]] = set()
     for d in days:
-        if d["dow"] != 0:
+        if d["dow"] != 6:
             continue
         dt = datetime.strptime(d["date"], "%Y-%m-%d")
         key = (dt.year, dt.month)
         if key in seen_months:
             continue
         seen_months.add(key)
-        mx, my = iso(d["week"], -2.2, 0)
-        if 60 < mx < W - 60:
+        mx, my = iso(d["week"], 8.5, -14)
+        if 80 < mx < W - 80:
             month_labels.append(
-                f'<text x="{mx:.1f}" y="{my:.1f}" class="mono" font-size="9.5" letter-spacing="0.8" fill="#52525B" text-anchor="middle">{dt.strftime("%b").upper()}</text>'
+                f'<text x="{mx:.1f}" y="{my:.1f}" class="mono" font-size="9" letter-spacing="0.8" fill="#52525B" text-anchor="middle">{dt.strftime("%b").upper()}</text>'
             )
 
     # Sort back-to-front by (week + dow) for proper isometric occlusion
@@ -260,12 +260,15 @@ def render_svg(days: list[dict], stats: dict, username: str) -> str:
         year_span = f"{d0} — {d1}"
 
     # 5 bottom KPI columns
+    def fmt_days(n: int) -> str:
+        return "1 day" if n == 1 else f"{n} days"
+
     kpis = [
         ("CONTRIBUTIONS", f"{stats['total']:,}", "#FFFFFF"),
         ("PEAK DAY", stats["peak_label"], "#FB7185"),
         ("ACTIVE DAYS", str(stats["active_days"]), "#FFFFFF"),
-        ("LONGEST STREAK", f"{stats['longest']} days", "#FFFFFF"),
-        ("CURRENT STREAK", f"{stats['current']} days", "#F43F5E" if stats["current"] > 0 else "#A1A1AA"),
+        ("LONGEST STREAK", fmt_days(stats["longest"]), "#FFFFFF"),
+        ("CURRENT STREAK", fmt_days(stats["current"]), "#F43F5E" if stats["current"] > 0 else "#A1A1AA"),
     ]
     kpi_svg: list[str] = []
     col_w = 1088 / len(kpis)
