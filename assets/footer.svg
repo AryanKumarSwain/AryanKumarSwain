@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 116" width="1200" height="116" role="img" aria-label="Design is solving problems with empathy and code">
+  <defs>
+    <linearGradient id="fbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="100%" stop-color="#12060A"/>
+    </linearGradient>
+    <linearGradient id="ftop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F43F5E" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="115" rx="14" fill="url(#fbg)" stroke="#27272A" stroke-width="1"/>
+  <rect x="1" y="0.5" width="1198" height="2" fill="url(#ftop)"/>
+  <text x="600" y="54" text-anchor="middle" class="sans" font-size="18" font-weight="700" letter-spacing="2.4" fill="#E4E4E7">
+    DESIGN IS SOLVING PROBLEMS <tspan fill="#F43F5E">WITH EMPATHY &amp; CODE.</tspan>
+  </text>
+  <text x="600" y="84" text-anchor="middle" class="mono" font-size="11.5" letter-spacing="2.2" fill="#71717A">
+    SW&gt;IN   ·   SWAIN.DEVV.IN   ·   © 2026 ARYAN KUMAR SWAIN
+  </text>
+</svg>

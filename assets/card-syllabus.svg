@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 218" width="580" height="218" role="img" aria-label="Teacher Syllabus Tracker">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0B0F"/>
+      <stop offset="100%" stop-color="#12090D"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#F43F5E" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#27272A" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cc"><rect width="580" height="218" rx="16"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#cc)">
+    <rect width="580" height="218" fill="url(#cbg)"/>
+    <rect width="580" height="2.5" fill="url(#top)"/>
+    <circle cx="540" cy="18" r="95" fill="#E11D48" fill-opacity="0.06"/>
+
+    <!-- Icon box (layers/monorepo) -->
+    <rect x="26" y="26" width="42" height="42" rx="10" fill="#200B11" stroke="#E11D48" stroke-opacity="0.45"/>
+    <path d="M 47 36 L 58 42 L 47 48 L 36 42 Z" fill="none" stroke="#F43F5E" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M 36 48 L 47 54 L 58 48" fill="none" stroke="#F43F5E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Category badge -->
+    <rect x="444" y="32" width="110" height="24" rx="12" fill="#1A0B10" stroke="#E11D48" stroke-opacity="0.35"/>
+    <text x="499" y="48" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.2" fill="#FB7185">MONOREPO</text>
+
+    <!-- Title & description -->
+    <text x="26" y="102" class="sans" font-size="22" font-weight="700" fill="#FFFFFF">Teacher Syllabus Tracker</text>
+    <text x="26" y="128" class="sans" font-size="13.5" fill="#A1A1AA">Turborepo monorepo separating an Express API, Next.js</text>
+    <text x="26" y="148" class="sans" font-size="13.5" fill="#A1A1AA">web app, and shared Prisma package for live tracking.</text>
+
+    <line x1="26" y1="168" x2="554" y2="168" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+    <g class="mono" font-size="10.5" fill="#D4D4D8">
+      <rect x="26" y="180" width="78" height="22" rx="6" fill="#16161B" stroke="#27272A"/>
+      <text x="65" y="195" text-anchor="middle">Turborepo</text>
+      <rect x="112" y="180" width="66" height="22" rx="6" fill="#16161B" stroke="#27272A"/>
+      <text x="145" y="195" text-anchor="middle">Next.js</text>
+      <rect x="186" y="180" width="66" height="22" rx="6" fill="#16161B" stroke="#27272A"/>
+      <text x="219" y="195" text-anchor="middle">Express</text>
+      <rect x="260" y="180" width="58" height="22" rx="6" fill="#16161B" stroke="#27272A"/>
+      <text x="289" y="195" text-anchor="middle">Prisma</text>
+    </g>
+
+    <text x="554" y="195" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="#F43F5E">Source Code ↗</text>
+  </g>
+  <rect x="0.5" y="0.5" width="579" height="217" rx="16" fill="none" stroke="#27272A" stroke-width="1"/>
+</svg>
