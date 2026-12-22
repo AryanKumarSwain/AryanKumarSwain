@@ -11,11 +11,11 @@
 </a>
 
 <p>
-  <a href="https://swain.devv.in"><img src="https://img.shields.io/badge/Portfolio-swain.devv.in-E11D48?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0B0B0F" alt="Portfolio" /></a>
-  <a href="https://swain.devv.in/api/resume"><img src="https://img.shields.io/badge/Resume-Download-F43F5E?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=0B0B0F" alt="Resume" /></a>
-  <a href="https://linkedin.com/in/aryan-ks/"><img src="https://img.shields.io/badge/LinkedIn-aryan--ks-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0B0B0F" alt="LinkedIn" /></a>
-  <a href="https://x.com/Aryannn_KS"><img src="https://img.shields.io/badge/X-@Aryannn__KS-27272A?style=for-the-badge&logo=x&logoColor=white&labelColor=0B0B0F" alt="X" /></a>
-  <a href="mailto:aryannn.ks@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-E11D48?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0B0B0F" alt="Email" /></a>
+  <a href="https://swain.devv.in"><img height="26" src="https://img.shields.io/badge/Portfolio-swain.devv.in-E11D48?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0B0B0F" alt="Portfolio" /></a>
+  <a href="https://swain.devv.in/api/resume"><img height="26" src="https://img.shields.io/badge/Resume-F43F5E?style=for-the-badge&logo=readthedocs&logoColor=white&labelColor=0B0B0F" alt="Resume" /></a>
+  <a href="https://linkedin.com/in/aryan-ks/"><img height="26" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0B0B0F" alt="LinkedIn" /></a>
+  <a href="https://x.com/Aryannn_KS"><img height="26" src="https://img.shields.io/badge/X-@Aryannn__KS-27272A?style=for-the-badge&logo=x&logoColor=white&labelColor=0B0B0F" alt="X" /></a>
+  <a href="mailto:aryannn.ks@gmail.com"><img height="26" src="https://img.shields.io/badge/Email-E11D48?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0B0B0F" alt="Email" /></a>
 </p>
 
 </div>
@@ -34,44 +34,18 @@ Computer Science (AI) undergraduate at **Arya Institute of Engineering Technolog
 
 ### `02 /` Featured Projects
 
-<table>
-  <tr>
-    <td width="50%">
-      <a href="https://wbpro.in/">
-        <img src="./assets/card-wbpro.svg" width="100%" alt="Web Builder Pro — Multi-tenant school website builder SaaS" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://timetablepro.webncode.in/">
-        <img src="./assets/card-timetable.svg" width="100%" alt="Timetable Pro — Automated school scheduling SaaS" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://github.com/AryanKumarSwain/Aryan-s-teacher-syllabus-tracker">
-        <img src="./assets/card-syllabus.svg" width="100%" alt="Teacher Syllabus Tracker — Turborepo monorepo" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://doddles.devv.in/">
-        <img src="./assets/card-doddles.svg" width="100%" alt="Doddles — Real-time multiplayer drawing & guessing game" />
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <a href="https://secretdrop.devv.in/">
-        <img src="./assets/card-secretdrop.svg" width="100%" alt="SecretDrop — Anonymous messaging social platform" />
-      </a>
-    </td>
-    <td width="50%">
-      <a href="https://friendly.devv.in/">
-        <img src="./assets/card-friendly.svg" width="100%" alt="Friendly — Personalized friendship quizzes" />
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://wbpro.in/"><img src="./assets/card-wbpro.svg" width="49%" alt="Web Builder Pro — Multi-tenant school website builder SaaS" /></a>
+  <a href="https://timetablepro.webncode.in/"><img src="./assets/card-timetable.svg" width="49%" alt="Timetable Pro — Automated school scheduling SaaS" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/AryanKumarSwain/Aryan-s-teacher-syllabus-tracker"><img src="./assets/card-syllabus.svg" width="49%" alt="Teacher Syllabus Tracker — Turborepo monorepo" /></a>
+  <a href="https://doddles.devv.in/"><img src="./assets/card-doddles.svg" width="49%" alt="Doddles — Real-time multiplayer drawing & guessing game" /></a>
+</p>
+<p align="center">
+  <a href="https://secretdrop.devv.in/"><img src="./assets/card-secretdrop.svg" width="49%" alt="SecretDrop — Anonymous messaging social platform" /></a>
+  <a href="https://friendly.devv.in/"><img src="./assets/card-friendly.svg" width="49%" alt="Friendly — Personalized friendship quizzes" /></a>
+</p>
 
 <p align="center">
   <sub>Explore more at <a href="https://swain.devv.in/#projects"><b>swain.devv.in/#projects ↗</b></a> · or browse all repositories above</sub>
@@ -121,8 +95,8 @@ Computer Science (AI) undergraduate at **Arya Institute of Engineering Technolog
 ### `06 /` GitHub Activity
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=AryanKumarSwain&show_icons=true&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&icon_color=E11D48&text_color=D4D4D8&border_radius=12" alt="GitHub Stats" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AryanKumarSwain&layout=compact&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&text_color=D4D4D8&border_radius=12" alt="Top Languages" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=AryanKumarSwain&show_icons=true&custom_title=Aryan%27s%20GitHub%20Stats&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&icon_color=E11D48&text_color=D4D4D8&border_radius=12" alt="GitHub Stats" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AryanKumarSwain&layout=compact&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&text_color=D4D4D8&border_radius=12" alt="Top Languages" />
 </div>
 
 <div align="center">
