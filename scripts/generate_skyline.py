@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -12,6 +13,15 @@ from html import escape
 
 USERNAME = os.environ.get("GH_USERNAME", "AryanKumarSwain")
 OUT_PATH = os.environ.get("OUT_PATH", "assets/contrib-skyline.svg")
+GH_PAT = os.environ.get("GH_PAT", "").strip()
+
+GRAPHQL_LEVEL_MAP = {
+    "NONE": 0,
+    "FIRST_QUARTILE": 1,
+    "SECOND_QUARTILE": 2,
+    "THIRD_QUARTILE": 3,
+    "FOURTH_QUARTILE": 4,
+}
 
 # 5-tier Obsidian -> Crimson Neon palette: (top, left, right)
 PALETTE = {
@@ -23,7 +33,64 @@ PALETTE = {
 }
 
 
-def fetch_contributions(username: str) -> list[dict]:
+def fetch_contributions_graphql(username: str, token: str) -> list[dict]:
+    query = """
+    query($login: String!) {
+      user(login: $login) {
+        contributionsCollection {
+          contributionCalendar {
+            weeks {
+              contributionDays {
+                date
+                weekday
+                contributionCount
+                contributionLevel
+              }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {"login": username}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "SWIN-Contrib-Skyline/1.0",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if data.get("errors"):
+        raise RuntimeError(f"GraphQL error: {data['errors']}")
+
+    weeks = (
+        data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    )
+    days: list[dict] = []
+    for week_idx, week in enumerate(weeks):
+        for d in week["contributionDays"]:
+            days.append(
+                {
+                    "date": d["date"],
+                    "week": week_idx,
+                    "dow": int(d["weekday"]),
+                    "level": GRAPHQL_LEVEL_MAP.get(d["contributionLevel"], 0),
+                    "count": int(d["contributionCount"]),
+                }
+            )
+    days.sort(key=lambda d: d["date"])
+    return days
+
+
+def fetch_contributions(username: str) -> tuple[list[dict], bool]:
+    if GH_PAT:
+        return fetch_contributions_graphql(username, GH_PAT), True
     url = f"https://github.com/users/{username}/contributions"
     req = urllib.request.Request(
         url,
@@ -77,7 +144,7 @@ def fetch_contributions(username: str) -> list[dict]:
         )
 
     days.sort(key=lambda d: d["date"])
-    return days
+    return days, False
 
 
 def compute_stats(days: list[dict]) -> dict:
@@ -136,7 +203,7 @@ def fmt_pt(x: float, y: float) -> str:
     return f"{x:.1f},{y:.1f}"
 
 
-def render_svg(days: list[dict], stats: dict, username: str) -> str:
+def render_svg(days: list[dict], stats: dict, username: str, include_private: bool = False) -> str:
     W, H = 1200, 480
     max_week = max((d["week"] for d in days), default=52)
     max_count = max(1, stats["peak_count"])
@@ -293,6 +360,8 @@ def render_svg(days: list[dict], stats: dict, username: str) -> str:
         )
     legend_svg.append('<text x="1144" y="382" class="mono" font-size="9.5" fill="#71717A">MORE</text>')
 
+    scope_label = "PUBLIC + PRIVATE CONTRIBUTIONS" if include_private else "PUBLIC CONTRIBUTIONS"
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="SW>IN 3D Isometric Contribution Skyline for {escape(username)}">
   <defs>
     <linearGradient id="skyBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -349,7 +418,7 @@ def render_svg(days: list[dict], stats: dict, username: str) -> str:
     {peak_beacon}
 
     <!-- Subtle caption & legend -->
-    <text x="56" y="382" class="mono" font-size="9.5" letter-spacing="1.4" fill="#52525B">@{escape(username.upper())} · PUBLIC CONTRIBUTIONS · AUTO-UPDATED DAILY</text>
+    <text x="56" y="382" class="mono" font-size="9.5" letter-spacing="1.4" fill="#52525B">@{escape(username.upper())} · {scope_label} · AUTO-UPDATED DAILY</text>
     {"".join(legend_svg)}
 
     <!-- Bottom KPI strip -->
@@ -363,16 +432,17 @@ def render_svg(days: list[dict], stats: dict, username: str) -> str:
 
 
 def main() -> int:
-    days = fetch_contributions(USERNAME)
+    days, include_private = fetch_contributions(USERNAME)
     if not days:
         print(f"ERROR: No contribution days fetched for {USERNAME}", file=sys.stderr)
         return 1
     stats = compute_stats(days)
-    svg = render_svg(days, stats, USERNAME)
+    svg = render_svg(days, stats, USERNAME, include_private=include_private)
     os.makedirs(os.path.dirname(OUT_PATH) or ".", exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as f:
         f.write(svg)
-    print(f"Generated {OUT_PATH}: total={stats['total']} active={stats['active_days']} peak={stats['peak_label']} longest={stats['longest']} current={stats['current']}")
+    mode = "graphql(public+private)" if include_private else "public-html"
+    print(f"Generated {OUT_PATH} [{mode}]: total={stats['total']} active={stats['active_days']} peak={stats['peak_label']} longest={stats['longest']} current={stats['current']}")
     return 0
 
 

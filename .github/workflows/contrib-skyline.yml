@@ -24,6 +24,7 @@ jobs:
         env:
           GH_USERNAME: ${{ github.repository_owner }}
           OUT_PATH: assets/contrib-skyline.svg
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: python scripts/generate_skyline.py
 
       - name: Commit updated SVG if changed
