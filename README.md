@@ -94,6 +94,10 @@ Computer Science (AI) undergraduate at **Arya Institute of Engineering Technolog
 
 ### `06 /` GitHub Activity
 
+<p align="center">
+  <img src="./assets/contrib-skyline.svg" width="100%" alt="SW>IN 3D Isometric Crimson Contribution Skyline" />
+</p>
+
 <div align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=AryanKumarSwain&show_icons=true&custom_title=Aryan%27s%20GitHub%20Stats&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&icon_color=E11D48&text_color=D4D4D8&border_radius=12" alt="GitHub Stats" />
   <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AryanKumarSwain&layout=compact&bg_color=0B0B0F&border_color=27272A&title_color=F43F5E&text_color=D4D4D8&border_radius=12" alt="Top Languages" />
